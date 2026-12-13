@@ -1,0 +1,59 @@
+😎😎😎
+<label标签>
+  输入 f(x)：
+  <input输入框 id="function-input""函数输入" value值="x^2">
+</label标签>
+<span id="error""错误" role角色="alert" style样式="color: red;"></span>
+
+<div id="plot-container"></div>
+
+<script脚本 src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.2/math.js"></script脚本>&lt;b&gt;&lt;script src=&quot;脚本 src=&quot;https:&#x2F;&#x2F;cdnjs.cloudflare.com&#x2F;ajax&#x2F;libs&#x2F;库&#x2F;mathjs&#x2F;11.11.2&#x2F;math.js&quot;&gt;&lt;&#x2F;script&gt;&lt;&#x2F;脚本&gt;&lt;&#x2F;b&gt;&lt;b&gt;&lt;script src=&quot;脚本 src=&quot;https:&#x2F;&#x2F;cdnjs.cloudflare.com&#x2F;ajax&#x2F;libs&#x2F;库&#x2F;mathjs&#x2F;11.11.2&#x2F;math.js&quot;&gt;&lt;&#x2F;script&gt;&amp;脚本&gt;&amp;lt;b&amp;gt;&amp;lt;script src=&amp;quot;https:&amp;#x2F;&amp;#x2F;cdnjs.cloudflare.com&amp;#x2F;ajax&amp;#x2F;libs&amp;#x2F;mathjs&amp;#x2F;11.11.2&amp;#x2F;math.js&amp;quot;&amp;引用&amp;gt;&amp;lt;&amp;#x2F;script&amp;gt;&amp;lt;&amp;#x2F;b&amp;gt;&lt;&#x2F;b&gt;
+<script脚本 src="https://unpkg.com/function-plot@1/dist/function-plot.js"></script>&lt;b&gt;&lt;script src=&quot;脚本 src=&quot;https:&#x2F;&#x2F;unpkg.com&#x2F;function-plot@1&#x2F;dist&#x2F;function-plot.js&quot;&gt;&lt;&#x2F;函数绘图.js&quot;&gt;&lt;&#x2F;script&gt;&lt;&#x2F;脚本&gt;&lt;&#x2F;b&gt;&lt;b&gt;&lt;script src=&quot;脚本 src=&quot;https:&#x2F;&#x2F;unpkg.com&#x2F;function-plot@1&#x2F;dist&#x2F;function-plot.js&quot;&gt;&lt;&#x2F;函数绘图.js&quot;&gt;&lt;&#x2F;script&gt;&amp;脚本&gt;&amp;lt;b&amp;gt;&amp;lt;script src=&amp;quot;https:&amp;#x2F;&amp;#x2F;unpkg.com&amp;#x2F;function-plot@1&amp;#x2F;dist&amp;#x2F;function-plot.js&amp;quot;&amp;引用&amp;gt;&amp;lt;&amp;#x2F;script&amp;gt;&amp;lt;&amp;#x2F;b&amp;gt;&lt;&#x2F;b&gt;
+<script脚本>
+  const input = document.getElementById("function-input");
+  const errorEl = document.getElementById("error");
+  const plotEl = document.getElementById("plot-container");
+  let redrawTimer;
+
+  function drawPlot() {
+    const fn = input.value.trim();
+
+    try {
+      if (!fn) throw new Error("请输入函数表达式");
+
+      // 自动求导，作为 function-plot 绘制切线所需的导函数
+      const derivative = math.derivative(fn, "x").toString();
+
+      plotEl.replaceChildren();
+      errorEl.textContent = "";
+
+      functionPlot({
+        target: "#plot-container",
+        width: 800,宽度：800,
+        height: 500,高度：500,
+        grid: true,
+        xAxis: { domain: [-10, 10], label: "X轴" },
+        yAxis: { domain: [-10, 10], label: "Y轴" },
+        data: [
+          {
+            fn,
+            color: "blue",颜色: "蓝色",
+            derivative: {导数: {
+              fn: derivative,fn: 导数,
+              updateOnMouseMove: true,
+            },
+          },
+        ],
+      });
+    } catch (error) {
+      errorEl.textContent = "函数表达式无效：" + error.message;
+    }
+  }
+
+  input.addEventListener("input", () => {
+    clearTimeout(redrawTimer);
+    redrawTimer = setTimeout(drawPlot, 250);
+  });
+
+  drawPlot();绘制图表();
+</script>
