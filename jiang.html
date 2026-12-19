@@ -1,0 +1,58 @@
+<label>
+  输入 f(x)：
+  <input id="function-input" value="x^2">
+</label>
+<span id="error" role="alert" style="color: red;"></span>
+
+<div id="plot-container"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.2/math.js"></script>
+<script src="https://unpkg.com/function-plot@1/dist/function-plot.js"></script>
+<script>
+  const input = document.getElementById("function-input");
+  const errorEl = document.getElementById("error");
+  const plotEl = document.getElementById("plot-container");
+  let redrawTimer;
+
+  function drawPlot() {
+    const fn = input.value.trim();
+
+    try {
+      if (!fn) throw new Error("请输入函数表达式");
+
+      // 自动求导，作为 function-plot 绘制切线所需的导函数
+      const derivative = math.derivative(fn, "x").toString();
+
+      plotEl.replaceChildren();
+      errorEl.textContent = "";
+
+      functionPlot({
+        target: "#plot-container",
+        width: 800,
+        height: 500,
+        grid: true,
+        xAxis: { domain: [-10, 10], label: "X轴" },
+        yAxis: { domain: [-10, 10], label: "Y轴" },
+        data: [
+          {
+            fn,
+            color: "blue",
+            derivative: {
+              fn: derivative,
+              updateOnMouseMove: true,
+            },
+          },
+        ],
+      });
+    } catch (error) {
+      errorEl.textContent = "函数表达式无效：" + error.message;
+    }
+  }
+
+  input.addEventListener("input", () => {
+    clearTimeout(redrawTimer);
+    redrawTimer = setTimeout(drawPlot, 250);
+  });
+
+  drawPlot();
+</script>
